@@ -156,6 +156,25 @@ class DeliveryChoiceTest extends TestCase
     }
 
 
+    public function testFindPickupPointsWithoutResult()
+    {
+        $mockedResult = new \stdClass();
+        $mockedResult->WSI4_PointRelais_RechercheResult = new \stdClass();
+        $mockedResult->WSI4_PointRelais_RechercheResult->STAT = '0';
+
+        $this->mondialRelayWSDL
+            ->expects($this->any())
+            ->method('WSI4_PointRelais_Recherche')
+            ->willReturn($mockedResult);
+
+        $delivery = new DeliveryChoice($this->credentials);
+        $delivery->soapClient = $this->mondialRelayWSDL;
+
+        $results = $delivery->findPickupPoints('FR', null, '99999');
+
+        $this->assertSame([], $results);
+    }
+
     public function testFindPickupPointsByCode()
     {
         $mockedPickupPoint = $this->pickupPointMock();
