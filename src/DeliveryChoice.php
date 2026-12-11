@@ -81,7 +81,7 @@ class DeliveryChoice extends MondialRelay
             throw Exception::requestError($errorCode);
         }
 
-        $result = $result->WSI4_PointRelais_RechercheResult->PointsRelais->PointRelais_Details;
+        $result = $result->WSI4_PointRelais_RechercheResult->PointsRelais->PointRelais_Details ?? [];
 
         if (is_array($result) === false) {
             return [
